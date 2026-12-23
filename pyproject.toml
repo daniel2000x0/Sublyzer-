@@ -1,0 +1,43 @@
+﻿[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-ai-video-player"
+version = "0.1.0"
+description = "Reproductor de video nativo para Linux con subtítulos automáticos por IA y traducción offline"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "PySide6>=6.6",
+  "python-mpv>=1.0.7",
+  "pysubs2>=1.7.3",
+]
+
+[project.optional-dependencies]
+ai = [
+  "faster-whisper>=1.0.3",
+  "ctranslate2>=4.0",
+]
+translation = [
+  "argostranslate>=1.9.6",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-qt>=4.4",
+  "pytest-mock>=3.14",
+]
+
+[project.scripts]
+linux-ai-video-player = "app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "integration: tests que requieren dependencias externas como ffmpeg/mpv",
+]
